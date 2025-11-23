@@ -1,0 +1,77 @@
+<div class="min-h-screen flex flex-col md:flex-row">
+  <!-- Brand Section (Hidden on Mobile) -->
+  <div class="hidden md:flex md:w-1/2 bg-green-600 items-center justify-center p-12">
+    <div class="text-white max-w-lg">
+      <div class="mb-8">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-20 w-20" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h1 class="text-4xl font-bold mb-4">Únete a MoneyTrack</h1>
+      <p class="text-green-100 text-lg">Comienza tu viaje hacia la libertad financiera hoy mismo. Es gratis y fácil de usar.</p>
+    </div>
+  </div>
+
+  <!-- Registration Form Section -->
+  <div class="flex-1 flex items-center justify-center p-6 bg-white">
+    <div class="w-full max-w-md space-y-8">
+      <div class="text-center md:text-left">
+        <div class="md:hidden flex justify-center mb-6">
+          <div class="bg-green-100 p-3 rounded-xl">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-10 w-10 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+        </div>
+        <h2 class="text-3xl font-bold text-gray-900 tracking-tight">Crear Cuenta</h2>
+        <p class="mt-2 text-sm text-gray-600">
+          ¿Ya tienes una cuenta?
+          <%= link_to "Inicia sesión", new_session_path, class: "font-medium text-green-600 hover:text-green-500 transition-colors" %>
+        </p>
+      </div>
+
+      <% if @user.errors.any? %>
+        <div class="rounded-lg bg-red-50 p-4 border border-red-100">
+          <div class="flex">
+            <div class="flex-shrink-0">
+              <svg class="h-5 w-5 text-red-400" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clip-rule="evenodd" />
+              </svg>
+            </div>
+            <div class="ml-3">
+              <h3 class="text-sm font-medium text-red-800">No se pudo crear la cuenta:</h3>
+              <div class="mt-2 text-sm text-red-700">
+                <ul role="list" class="list-disc pl-5 space-y-1">
+                  <% @user.errors.full_messages.each do |message| %>
+                    <li><%= message %></li>
+                  <% end %>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+
+      <%= form_with url: registration_path, class: "space-y-6" do |form| %>
+        <div>
+          <%= form.label :email_address, "Correo Electrónico", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= form.email_field :email_address, required: true, autofocus: true, autocomplete: "username", placeholder: "nombre@ejemplo.com", class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm transition-shadow" %>
+        </div>
+
+        <div>
+          <%= form.label :password, "Contraseña", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= form.password_field :password, required: true, autocomplete: "new-password", placeholder: "Mínimo 8 caracteres", class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm transition-shadow" %>
+        </div>
+
+        <div>
+          <%= form.label :password_confirmation, "Confirmar Contraseña", class: "block text-sm font-medium text-gray-700 mb-1" %>
+          <%= form.password_field :password_confirmation, required: true, autocomplete: "new-password", placeholder: "Repite tu contraseña", class: "appearance-none block w-full px-3 py-2 border border-gray-300 rounded-lg shadow-sm placeholder-gray-400 focus:outline-none focus:ring-green-500 focus:border-green-500 sm:text-sm transition-shadow" %>
+        </div>
+
+        <div>
+          <%= form.submit "Crear Cuenta", class: "w-full flex justify-center py-2.5 px-4 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500 transition-colors cursor-pointer" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

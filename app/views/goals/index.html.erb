@@ -1,0 +1,78 @@
+<div class="space-y-6">
+  <div class="flex items-center justify-between">
+    <div>
+      <h1 class="text-2xl font-bold text-gray-900">Mis Metas</h1>
+      <p class="text-gray-500 text-sm mt-1">Visualiza y alcanza tus objetivos financieros.</p>
+    </div>
+    <%= link_to new_goal_path, class: "inline-flex items-center px-4 py-2 border border-transparent rounded-lg shadow-sm text-sm font-medium text-white bg-green-600 hover:bg-green-700 transition-colors" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+      </svg>
+      Nueva Meta
+    <% end %>
+  </div>
+
+  <% if @goals.empty? %>
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-12 text-center">
+      <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-green-50 mb-6">
+        <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-gray-900">No tienes metas aún</h3>
+      <p class="mt-2 text-gray-500 max-w-sm mx-auto">Establecer metas es el primer paso para transformar lo invisible en visible. ¡Crea tu primera meta hoy!</p>
+      <%= link_to "Crear mi primera meta", new_goal_path, class: "mt-6 inline-flex items-center px-6 py-3 border border-transparent rounded-lg shadow-sm text-base font-medium text-white bg-green-600 hover:bg-green-700 transition-colors" %>
+    </div>
+  <% else %>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <% @goals.each do |goal| %>
+        <% percentage = ((goal.current_amount / goal.target_amount) * 100).round(1) %>
+        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow group">
+          <div class="flex justify-between items-start mb-4">
+            <div>
+              <h3 class="text-lg font-bold text-gray-900 group-hover:text-green-600 transition-colors"><%= goal.name %></h3>
+              <% if goal.deadline.present? %>
+                <div class="flex items-center mt-1 text-sm text-gray-500">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                  </svg>
+                  <%= goal.deadline.strftime("%d %b, %Y") %>
+                </div>
+              <% else %>
+                <p class="text-sm text-gray-500 mt-1">Sin fecha límite</p>
+              <% end %>
+            </div>
+            <div class="bg-green-50 text-green-700 text-xs font-bold px-2.5 py-1 rounded-full">
+              <%= percentage %>%
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <div class="flex justify-between items-end mb-2">
+              <span class="text-2xl font-bold text-gray-900">$<%= number_with_delimiter(goal.current_amount, delimiter: ",") %></span>
+              <span class="text-sm text-gray-500 mb-1">de $<%= number_with_delimiter(goal.target_amount, delimiter: ",") %></span>
+            </div>
+            <div class="w-full bg-gray-100 rounded-full h-3 overflow-hidden">
+              <div class="bg-gradient-to-r from-green-500 to-emerald-400 h-3 rounded-full transition-all duration-1000 ease-out" style="width: <%= [percentage, 100].min %>%"></div>
+            </div>
+          </div>
+
+          <div class="flex gap-3 pt-4 border-t border-gray-50">
+            <%= link_to edit_goal_path(goal), class: "flex-1 inline-flex justify-center items-center px-4 py-2 border border-gray-200 rounded-lg text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 hover:text-gray-900 transition-colors" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+              </svg>
+              Editar
+            <% end %>
+            <%= button_to goal_path(goal), method: :delete, data: { turbo_confirm: "¿Estás seguro de eliminar esta meta?" }, class: "flex-1 inline-flex justify-center items-center px-4 py-2 border border-red-100 rounded-lg text-sm font-medium text-red-600 bg-red-50 hover:bg-red-100 transition-colors" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+              Eliminar
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
